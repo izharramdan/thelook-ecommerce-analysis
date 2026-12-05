@@ -1,0 +1,49 @@
+select 
+order_id,
+status
+from bigquery-public-data.thelook_ecommerce.orders
+where status in ('Cancelled', "Returned")
+order by status desc
+
+-- bekerja dengan operator LIKE
+select
+first_name,
+last_name
+from bigquery-public-data.thelook_ecommerce.users
+where first_name like ('%lo%')
+
+select
+first_name,
+last_name
+from bigquery-public-data.thelook_ecommerce.users
+where first_name not like ('%gan%')
+
+-- Latihan
+
+select 
+order_id,
+status
+from bigquery-public-data.thelook_ecommerce.orders
+where status in ('Complete', "Shipped")
+
+select 
+order_id,
+created_at
+from bigquery-public-data.thelook_ecommerce.orders
+where created_at between '2026-01-01' and '2026-01-31'
+
+select 
+order_id,
+num_of_item, status
+from bigquery-public-data.thelook_ecommerce.orders
+where num_of_item > 3 and status <> 'Cancelled'
+
+select 
+*
+from bigquery-public-data.thelook_ecommerce.orders
+where shipped_at is null
+
+select 
+order_id, product_name
+from bigquery-public-data.thelook_ecommerce.orders
+where product_name like "%dress%"
